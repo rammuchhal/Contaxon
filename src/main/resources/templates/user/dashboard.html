@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title th:text="${loggedInUser != null ? loggedInUser.name + ' | Contaxon' : 'Dashboard Page'}">Dashboard</title>
+</head>
+
+<body>
+    <div id="content" class="flex">
+        <!-- Sidebar -->
+        <div th:if="${loggedInUser}">
+            <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="sm:pl-64 pt-24">
+            <div class="flex flex-col items-center text-center space-y-6">
+                <h1 class="text-4xl font-bold text-gray-800 dark:text-white">
+                    Welcome, <span th:text="${loggedInUser.name}">User</span>!
+                </h1>
+                <p class="text-gray-600 dark:text-gray-300 text-lg">
+                    Manage your personal and professional contacts all in one place.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full mt-8">
+                    <!-- Feature Card -->
+                    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition-all">
+                        <h2 class="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-2">Add & Save Contacts</h2>
+                        <p class="text-gray-600 dark:text-gray-300">Store names, emails, and numbers easily.</p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition-all">
+                        <h2 class="text-xl font-semibold text-green-600 dark:text-green-400 mb-2">Search & Filter</h2>
+                        <p class="text-gray-600 dark:text-gray-300">Smart search with multiple filter options.</p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition-all">
+                        <h2 class="text-xl font-semibold text-purple-600 dark:text-purple-400 mb-2">Send Direct Emails
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300">Reach contacts directly from Contaxon.</p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition-all">
+                        <h2 class="text-xl font-semibold text-yellow-600 dark:text-yellow-300 mb-2">Responsive Design
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300">Optimized for mobile, tablet, and desktop.</p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition-all">
+                        <h2 class="text-xl font-semibold text-red-600 dark:text-red-400 mb-2">Secure Access</h2>
+                        <p class="text-gray-600 dark:text-gray-300">Your data is private and protected.</p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition-all">
+                        <h2 class="text-xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">Upcoming Features
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300">Stay tuned for analytics, contact import/export, and
+                            smart reminders.</p>
+                    </div>
+
+                </div>
+
+                <div class="mt-10">
+                    <a href="/user/contacts"
+                        class="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700 transition-all">
+                        Manage My Contacts
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log("Dashboard page loaded");
+    </script>
+</body>
+
+</html>

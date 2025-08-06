@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title>About Us | Contaxon</title>
+</head>
+
+<body>
+    <div id="content" class="pt-20 min-h-screen bg-gray-50 dark:bg-gray-900">
+        <div th:if="${loggedInUser}">
+            <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+        </div>
+
+        <div class="flex justify-center px-4" th:classappend="${loggedInUser} ? ' sm:pl-72' : ''">
+            <div class="max-w-screen-md text-center">
+                <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-4">About Contaxon</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300">
+                    Contaxon is a smart contact management app built to help you save, search, and connect with contacts
+                    easily.
+                    Whether you’re managing business connections or personal contacts, Contaxon keeps you organized and
+                    in touch.
+                </p>
+            </div>
+        </div>
+    </div>
+    <script>console.log("About page loaded");</script>
+</body>
+
+</html>

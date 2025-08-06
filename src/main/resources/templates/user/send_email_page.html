@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title th:text="${loggedInUser != null ? loggedInUser.name + ' | Contaxon' : 'Send Email'}">Send Email</title>
+</head>
+
+<body>
+    <div id="content" class="min-h-screen flex">
+
+        <!-- Sidebar (if user is logged in) -->
+        <div th:if="${loggedInUser}" class="hidden md:block fixed top-0 left-0 h-full w-64">
+            <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+        </div>
+
+        <!-- Main content -->
+        <div class="flex-1 md:ml-64 pt-20 px-4 sm:px-6 lg:px-12">
+
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-800 dark:text-white text-center">Send Direct Email</h1>
+                <p class="text-gray-600 dark:text-gray-300 text-lg text-center mt-2 mb-8">
+                    Use your Gmail to send a personalized email to your saved contacts.
+                </p>
+
+                <!-- Success message -->
+                <div th:if="${message}" class="text-green-600 dark:text-green-400 text-center mb-4">
+                    <p th:text="${message}"></p>
+                </div>
+
+                <!-- Email form -->
+                <form th:action="@{/user/send-email}" method="post" th:object="${emailForm}"
+                    class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow space-y-4">
+
+                    <div>
+                        <label for="to" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Recipient
+                            Email</label>
+                        <input type="email" th:field="*{to}" id="to" placeholder="example@gmail.com" required
+                            class="w-full p-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="subject"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300">Subject</label>
+                        <input type="text" th:field="*{subject}" id="subject" placeholder="Subject" required
+                            class="w-full p-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="body"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300">Message</label>
+                        <textarea th:field="*{body}" id="body" rows="6" placeholder="Type your message here..." required
+                            class="w-full p-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+
+                    <div class="text-right">
+                        <button type="submit"
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded">
+                            Send Email
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log("Send Email Page Loaded");
+    </script>
+</body>
+
+</html>

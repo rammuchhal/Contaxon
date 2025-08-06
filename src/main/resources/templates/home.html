@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title>Home | Contaxon</title>
+</head>
+
+<body>
+    <div id="content" class="pt-20 min-h-screen bg-gray-50 dark:bg-gray-900">
+        <div th:if="${loggedInUser}">
+            <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+        </div>
+
+        <div class="flex justify-center px-4" th:classappend="${loggedInUser} ? ' sm:pl-72' : ''">
+            <div class="max-w-screen-md text-center">
+                <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-4">Welcome to Contaxon</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">
+                    Simplify your contact management with our all-in-one platform.
+                </p>
+                <a th:href="@{${loggedInUser != null ? '/user/profile' : '/register'}}"
+                    class="inline-block bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg text-lg">
+                    <span th:text="${loggedInUser != null ? 'Profile' : 'Get Started'}">Get Started</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script>console.log("Home page loaded");</script>
+</body>
+
+</html>
